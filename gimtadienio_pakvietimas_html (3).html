@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kristės gimtadienis — Yoga & Brunch</title>
+  <style>
+    :root {
+      --paper: #f4eadb;
+      --paper-deep: #e8d3bd;
+      --ink: #16140f;
+      --muted: #6d6257;
+      --orange: #c85f1d;
+      --green: #123f2a;
+      --acid: #d8df72;
+      --line: rgba(22, 20, 15, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .17;
+      z-index: 10;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(0,0,0,.12) 0 1px, transparent 1px),
+        radial-gradient(circle at 70% 80%, rgba(0,0,0,.1) 0 1px, transparent 1px);
+      background-size: 7px 7px, 11px 11px;
+      mix-blend-mode: multiply;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 15% 18%, rgba(216, 223, 114, .5) 0 95px, transparent 96px),
+        radial-gradient(circle at 85% 82%, rgba(200, 95, 29, .22) 0 170px, transparent 171px),
+        linear-gradient(120deg, var(--paper), var(--paper-deep));
+    }
+
+    .poster {
+      position: relative;
+      width: min(920px, 100%);
+      min-height: 720px;
+      background:
+        radial-gradient(circle at 78% 22%, rgba(214, 223, 129, 0.42) 0 140px, transparent 141px),
+        radial-gradient(circle at 18% 78%, rgba(232, 180, 132, 0.18) 0 170px, transparent 171px),
+        linear-gradient(180deg, #f8efe3 0%, #f4eadc 100%);
+      border: 1px solid var(--line);
+      box-shadow: 0 32px 80px rgba(35, 24, 12, .18);
+      overflow: hidden;
+      padding: 38px;
+      isolation: isolate;
+    }
+
+    .poster::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(22, 20, 15, .2);
+      z-index: -1;
+    }
+
+    .ticker {
+      position: absolute;
+      top: 20px;
+      left: 38px;
+      right: 38px;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero {
+      position: relative;
+      margin-top: 76px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 34px;
+      align-items: end;
+    }
+
+    .label {
+      width: fit-content;
+      border: 1px solid var(--ink);
+      padding: 7px 10px 6px;
+      font-size: 12px;
+      line-height: 1;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transform: rotate(-2deg);
+      background: #f8efe3;
+    }
+
+    h1 {
+      margin: 22px 0 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: 400;
+      font-size: clamp(76px, 13vw, 164px);
+      line-height: .78;
+      letter-spacing: -.08em;
+      color: var(--green);
+    }
+
+    h1 span {
+      display: block;
+      color: var(--orange);
+      margin-left: .34em;
+      font-style: italic;
+      letter-spacing: -.09em;
+    }
+
+    .amp {
+      position: absolute;
+      left: 42%;
+      top: 48%;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(78px, 13vw, 160px);
+      line-height: 1;
+      color: rgba(22,20,15,.28);
+      transform: rotate(-10deg);
+      z-index: -1;
+      animation: ampFloat 7s ease-in-out infinite;
+    }
+
+    @keyframes ampFloat {
+      0%,100% { transform: rotate(-10deg) translateY(0); }
+      50% { transform: rotate(-8deg) translateY(-10px); }
+    }
+
+    .intro {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 1px solid var(--line);
+      padding-left: 24px;
+      min-height: 280px;
+    }
+
+    .intro p {
+      margin: 0;
+      max-width: 310px;
+      font-size: 18px;
+      line-height: 1.45;
+      color: #2a251f;
+    }
+
+    .small-caps {
+      font-size: 12px;
+      line-height: 1.55;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .mood-line {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 14px;
+      color: var(--orange);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: clamp(22px, 4vw, 42px);
+    }
+
+    .mood-line::before,
+    .mood-line::after {
+      content: "";
+      height: 1px;
+      background: var(--line);
+    }
+
+    .program {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      margin-top: 36px;
+      background: var(--ink);
+      border: 1px solid var(--ink);
+    }
+
+    .slot {
+      background: #f8efe3;
+      padding: 26px;
+      min-height: 220px;
+      position: relative;
+    }
+
+    .slot .time {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 58px;
+      line-height: .85;
+      letter-spacing: -.06em;
+      color: var(--green);
+      margin-bottom: 22px;
+    }
+
+    .slot h2 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .slot p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.55;
+      color: #373029;
+    }
+
+    .slot em {
+      color: var(--orange);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 19px;
+    }
+
+    .circle-note {
+      position: absolute;
+      right: 22px;
+      bottom: 20px;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background: var(--acid);
+      color: var(--ink);
+      font-size: 11px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      animation: slowSpin 18s linear infinite;
+    }
+
+    @keyframes slowSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .footer {
+      position: relative;
+      margin-top: 34px;
+      min-height: 210px;
+    }
+
+    .grandma-yoga {
+      position: absolute;
+      left: -36px;
+      bottom: 8px;
+      width: 230px;
+      max-width: 42vw;
+      transform: rotate(-13deg);
+      mix-blend-mode: multiply;
+      filter: drop-shadow(0 10px 14px rgba(35, 24, 12, .16));
+      user-select: none;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .note {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      width: 420px;
+      max-width: calc(100% - 430px);
+      font-size: 15px;
+      line-height: 1.8;
+      color: #3d352d;
+      text-align: center;
+      margin: 0;
+      z-index: 3;
+    }
+
+    .note strong {
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    .rsvp-form {
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 280px;
+      z-index: 3;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rsvp-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .rsvp-input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: rgba(248, 239, 227, .72);
+      color: var(--ink);
+      padding: 10px 11px;
+      font: inherit;
+      font-size: 12px;
+      letter-spacing: .04em;
+      outline: none;
+    }
+
+    .rsvp-input:focus {
+      border-color: var(--ink);
+    }
+
+    .rsvp-buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .rsvp-choice {
+      position: relative;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 118px;
+      height: 118px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      color: var(--ink);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size: 12px;
+      background: #f8efe3;
+      transition: transform .25s ease, background .25s ease;
+      cursor: pointer;
+    }
+
+    .rsvp-choice:hover {
+      transform: rotate(-5deg) scale(1.04);
+      background: var(--acid);
+    }
+
+    .rsvp-choice::before {
+      content: "RSVP / RSVP / RSVP /";
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      display: grid;
+      place-items: start center;
+      font-size: 8px;
+      letter-spacing: .14em;
+      color: var(--muted);
+      animation: slowSpin 12s linear infinite reverse;
+    }
+
+    .rsvp-help {
+      text-align: center;
+      font-size: 10px;
+      line-height: 1.35;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .orange-slice {
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      right: -60px;
+      top: 160px;
+      border: 1px solid rgba(200,95,29,.45);
+      background:
+        repeating-conic-gradient(from 8deg, rgba(200,95,29,.18) 0deg 11deg, transparent 11deg 22deg),
+        radial-gradient(circle, transparent 0 43%, rgba(200,95,29,.42) 44% 45%, transparent 46%);
+      animation: citrusDrift 9s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    @keyframes citrusDrift {
+      0%,100% { transform: rotate(0deg) translateY(0); }
+      50% { transform: rotate(8deg) translateY(14px); }
+    }
+
+    .mobile-break { display: none; }
+
+    @media (max-width: 760px) {
+      .page { padding: 12px; }
+      .poster {
+        min-height: auto;
+        padding: 28px 20px;
+      }
+      .poster::before { inset: 10px; }
+      .ticker {
+        position: relative;
+        inset: auto;
+        margin-bottom: 34px;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .hero {
+        margin-top: 0;
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .intro {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        padding-left: 0;
+        padding-top: 18px;
+        min-height: auto;
+        gap: 24px;
+      }
+      h1 { font-size: clamp(72px, 22vw, 112px); }
+      .amp {
+        left: 52%;
+        top: 210px;
+      }
+      .program { grid-template-columns: 1fr; }
+      .footer {
+        min-height: auto;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+      .note {
+        position: static;
+        transform: none;
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+        text-align: center;
+        line-height: 1.7;
+      }
+      .grandma-yoga {
+        width: 150px;
+        left: -18px;
+        bottom: 104px;
+      }
+      .rsvp-form {
+        position: static;
+        transform: none;
+        justify-self: center;
+        width: min(100%, 280px);
+      }
+      .rsvp-fields {
+        grid-template-columns: 1fr;
+      }
+      .rsvp-choice {
+        width: 118px;
+        height: 118px;
+      }
+      .orange-slice { width: 150px; height: 150px; right: -70px; top: 240px; }
+      .mobile-break { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+
+  <main class="page">
+    <article class="poster" aria-label="Kristės gimtadienio pakvietimas">
+      <div class="ticker">
+        <span>Birželio 20 d. / Šeštadienis</span>
+        <span>Vilnius / Yoga Collective + brunch</span>
+      </div>
+
+      <div class="orange-slice" aria-hidden="true"></div>
+
+      <section class="hero">
+        <div>
+          <div class="label">Kristė’s birthday practice no. 27</div>
+          <h1>Yoga<span>Brunch</span></h1>
+          <div class="amp">&amp;</div>
+        </div>
+
+        <div class="intro">
+          <p>
+            Kviečiu praleisti šeštadienio popietę kartu. Pradėsim nuo jogos, o tęsim su brunchu ir gal pora žaidimukų. Žinot mane, esu dėkingiausia už tai, kad turiu Jus šalia, tad į šią mini kelionę noriu pasiimti ir Jus drauge.
+          </p>
+          <div class="small-caps">
+            letting go &amp; new beginnings<br />
+            soft body / sharp mood<br />
+            post-yoga happy hour energy
+          </div>
+        </div>
+      </section>
+
+      <div class="mood-line"><span>švenčiam gyvenimą</span></div>
+
+      <section class="program">
+        <div class="slot">
+          <div class="time">12:00</div>
+          <h2>Yoga practice</h2>
+          <p>
+            Yoga Collective Vilnius<br />
+            1,5 h praktika tema<br />
+            <em>letting go &amp; new beginnings</em>
+          </p>
+        </div>
+
+        <div class="slot">
+          <div class="time">14:00</div>
+          <h2>Brunch</h2>
+          <p>
+            Vieta dar ieškoma — patikslinsiu.
+          </p>
+          <div class="circle-note">place<br />to be<br />confirmed</div>
+        </div>
+      </section>
+
+      <section class="footer">
+        <p class="note">
+          Ateik su patogia apranga praktikai.<br />
+          Visa kita — gera nuotaika<br />
+          ir tuščia ranka<br />
+          mimozos taurei.
+        </p>
+
+        <img
+          class="grandma-yoga"
+          src="data:image/webp;base64,UklGRjAQAABXRUJQVlA4ICQQAABwZACdASpoAb0APrVSo04nJCMjJtCa0OAWiWdu3V3d+3tN1C2ZoTh2iiNlv14jXS2W2wOWOA5YoCMimVjL/VFW9K3gmQcLiXoeSUd6dOksNsK+6MOwdKx4h6bqnYvw1EY8dAAS3nsYaCEZJHsBQOncYYSu8qTcscBQpya9Ovu1k3vnDlacTKjbWq+mTjtI6Fnf6J1Wldx7mZXhCH3QZBH6t7AcCi/+iVLsGUCmLSRGsZYwbUOAnz/+94FspQp/HULqL4eKOvh2I7aT9iyIxGriYFk3QPg9b5+yyUDispyht3IYIgDlsS98A2mJjuDkealJjUD2lzFzL4Ok7SuYg/LdJVkoKvPnWGraWGm+YnElZ8uB/lrO680bg5ccFFpv18JYNM8OwCKhqcrujbkdgMpixI90ogO0n4Zl8opQFmDX7Vq8KNwoT9XSGGY6ylMAG0KFiuK3JBoH8+CrkgMtmoBUt7kc+7n7ZetJh5SB2C9+kpgydYRq1L+8GGnTo6L488xt4yJGG2S5HMIeFuXXhBgudKYojNCtmHOHmhKby8MgCE7IzYalk3meQXAeIL/+AMwWB8uISybId6g2RzlD/oF1sNavpC4sUH2AvyTSdxsAb0/zOZ1DdP7Li2J9H/ZFU9kYuwh2fjkqOs2O7NwWB4u6q+N1ufARoOeny92MczsgzUcqcTvcqt0QIMF9yohXq73rtj9gUtKNs/YrSZ7rV49YJl9q/l6nhqP8xqbbUy3/zg/p2rUfPegJKePvbn3NWwaWfI63J7vPHMUFa7TOBpU+zaM5kc218RnmTQUDXh9+PUEAlTP3KzPRkOUlhUv9hoH7ZfbeolHCilq2mH8x+tmKqAbhocqDBVGgLkljAadHDjzFdgzPXeWdKvOh7NzXzJrRzrt+wrLUMq1YnBd7GaITY92G/Gi/23sIevZKxpxIDRvS9LH3dU6BdYIIkvBA8Zf5IHRig+VCWpf7b5JTSrBgvWxn9dDth4TBZv1i7ixb4FVJW+lZV5O2ufmitNFp6tLVxHv8rtvklNK20BxOGk6BrYXtuBJfZNfH9e7w34Hobzhz1nTTGhKlcJX2AAD+9tLeFR6acYX09ZcWrgAAw80dWTvl0h4VA2MVrp//cL8MYTw1HUxRyvNXwAALWN6gdyMZHhi7gqqdVR0ghtEaslLQoh9HRBHP/B9o4GxWH2HEgsmikFy94TgbWWzX1OeFbQg87IbPBUQCF3G+LUWvzkDt7uHPNVIastVLt82p12OxJcyGHV7vRIEZKtQ9AE909NccEVT4ViDvpt3bj2Vs0e9pppIxPG3sr/5xexFuJY5BSGWXOZHN5wVEqftY7QgyDIpFdATne81UMluET9td4i/UPprPNXr5QNrMG/rK8PpCnLMt9C8O6gx7TyjC/2liiASk4k3VkfJjA/c7mDxx6M7cJZCcGbUmwB9woYRNgFpTv58W5zM6ct+fyC/PLEv1Pivi4kXNOcLz/0zdxBqKMWhEdB7iQ2COrw8k72D0e7FlvKtKzF2rFM317NK0c9VgsniZZ47jT83MkoNokc0+Yg1/epXF8CTHExvjhkypMMI2G3AAR6sL0QCr9MAoS4njzBhFcHltAETkrNwwdlK0YZwB9HmDhP29TuilLrWTojQCBgB1xaoEPREOnqFHjkGTKqfzFGRcPcJQovhsmEfppJIs4GoDqorq6ealETRDfM9PcWB8MnsNxbGkFT/eKY+3tr8vYSGWs4MZwIteakevAssc+Em/XBQbP9l2PhoQEPVBjAwcs1gucDOGkB0PfkbrU6wRbEDsFglg4EARatejrL7gbck2FQP4BXtntHF5XqC3lv1MeqBYyK+h3OIzLhzlQeetyJfqHynDVn0DVjlKXov3i1RKLiCNbqpl9QEdCqZ+RQ3oM9cjVrttSrSFsTNGlcnjQrZBU5bSS6RiN8Y9oeMCoqCzDOiSPS7N+GOwVKqhjaAZsIsI4pOmnT1kTqvpxarS5kExTbgL5xmDOg2aVRy4JVYlSh/eT/dxtDx2Mib08mhav4R6VrjzHu/jcllegofjVPJw2Yv3fZaknNdzVeVqIWLMmI/xLv/uQ2jVqEKt1tNjmaX5FzAytktu9xgd62CX0BomH8czbF9SgCtODXcY+ghnjw6bY/jpHxmQGvB3YRwoWa2pzdMSefHv8oosd46TGfmD7UDrdubtGE0wTD114Sj+lYEpS9FVrJnW21bFaKp8URCPoG78u9IX33QVbEjhKy3iyClSksTLVvczKqjksSKp4en5tMr1vC4MU2lSuTCXRO6joyaWXzBtXkQuMhhS+06CbVmr7nZpG2GfObjZdrvDx+2qC4HUatN8xXHDOi6HdYEjbGaTnM5Kml2U+/Wbs/gipIYyUJJnNCDMfdfIuMkITqxj2W92NRaQDeLPUt8N/Aj5yP1OGYTZ5ThmYfgn1e53oYNWOxe+VXccnWz7bCvs38FtbZuEVLwxL0IfmZ1861Yn9+PDxXHFJt1Gbv4bGteHdCpT+SZtSH9gsY/VVbbm3vv7+9SJDKoYOvcxFpcwmq3AZekmtEkkPTN6bKzWv6qey+CBQg5LaAg3VhyWIyk1zNKNORu6gzf42NuGriRtc8RHgy8xa2bNkOy7RQIt7mtz4Bjv1yo1d7Y4RMe2d49LKa/66muBnyfisojVT7b0eu4onAJZDyVbAVbP41mD8i8OZvJe9rN0iFeIWiiVjjyHCRC16/dU6Jxx++6JO5QCuEgmOba529GEna2EYNytHQ8P9m2d1A3AC9jaRxx4AhwmtNKai9qFagHzik1QaUUE8AmQL4cJa0QnqM+sEb9e/3V2wDlMs7PzJb2Jt+s1JdeNjvx3IFdoUgHycpgbMGX7xqdfTANuBtr5tzetEmEZXTtjgG65DTTOOv8NoXcEJbNeUlUJDv6L4i3g/AX3Ho2owaRmOXBoznHT/Md0LRmcPHa3RSL5KcN3eZmjJAdSstOPs/dv5Z0yJxkQVcTv9I9r8F8Qs6cwDpaEHhDVlHrK+kFUeCpe1dno4sanTK0Nu+Dwk1iIYbPJeDPUZe/xFMDIzhV6KC98kZTDGpAsz2NO/W0/guXZh5Lh3HHXHYetXVEqSlGy3VIQyh6D3MrrXE7c0pKj2NSQ0s9UppTW8ajUOQYPzy1H8EOe+M30PiQLi3OA/hofoShuh1/nhW1WMRYguQ7Wm6KfajM8xEuxQiQhsRqiMNNDIvqnuCkGrDNJQQifWD6zBoYmbvXhA1MDgr8BT019jLW1XNZmRV6Yz5yy+AdZA++N0+Ys0Yownox+hNEM7PVlvPIaVJBk4iw/gr4JtHd9/4vSLRdPjUEnYdM2DPTdNeDUdjz3MTn59EjqoVpGoMKiDTLv1tzkTYKFcIqi63DzxVo2U57dTn+QwYQlWcSYqG5yv/V+TNQM6J7mm5G7JqvCbRHBrkMxfWGNphekzuKwaK4Ytr+6GA43k73+VKob4WHczVxEyOK1AgSyjbXRtUTX+yv3IzRmmT4uUocA84Rno2U9C6+t5emr9EXXFr7IVUhBqztBupzaYkundyXSV4SYP2LZNGdEL8haoFHS8tBk5GakB0zPDi5ZWAY2W0f8ZtZGgMIALUryxV0S2PlYq1/9fJbvqDMq6Wk8bEXPGYFGK8GjXaPHmQAEXxr2tgmulrjBfRvAvCh9aIpsRmbbarrXN1qbXN2JcLmGg9QLZKQW5BP5MwdNBLx0rh5960t0NLhbx3QAT7GbFd0Qi9rXPjFXQrKMhiXQmqdynFYFV/rdzNur5d6IyvQNZDXTjtto1P6CVx3gzsacnqWWMwP6ETCqYacj54zTHZhjN8LJTKbOhQreMFeS4ibIIGWJiCiQxP4fW+tp85nCRdHuC86IvlTMnRr7cl3nsMfcoT+Pk81LsMhZoUbP+dkbJEm9TSzc2fk1zN6YNfbHVCduoaFkv+SlQwwJriCmoVKwti1kgkkFk3zGWcAQ5UtjQ7uI8Ct61Ye6KK0SJVOgpwxQPvLzJD7NotdCTLZPYEFfeC5IDeDeeZ5S5mTQRXHWjBu9BHit3p08HFz/Mlok0AGCSzr2zg+Uxg6SIMV2/GrNMVuXGY/Z9LdzCu1DuY2kJLN/2bv9EEZp4tZx94TYzCBJp+FUR0IAnjo2haWv3++7yGbjG8NL5d35BlpkThnKRFTLbZ9cR4pnjYkDcOYwdqd0j/gyg0KqFmAokiCq/TAc0FQZAQev//WKG3fcLIqzmN+QqsoeSZPprnJWmV8I1QixRP0V14KWf+y3xKXd9jAHkBNY7//ielokZSAS38tYb47MYcyGZRIfiuZ+848Acr8d4f02Mu3QcbrzJiSBLhJL9Y14ZPjRv/sndky+myy4XSuDRqoM6Dphf/zEAvc4/sUw3ISqchIe0IxFfu2X2CyvlPD3QAACg7zhnj6yhS7KaUns3vuI6IaQ+894deWKqB3ENFmoAV+pdPVvqzinvfk3qlrCSuEHYzR5q+D3R30lwGjbNWaX9j6hyGWlTVfnp6V1iCTQZiRKIl+b0plU6uJ3rEDnRhRK6aNVLoxfYj+ZAnqyCChxmLrmF3n4+8P+SRy9y0vafhUIb+bvXj/Jme6FyqewmVnokdhfeuWVDFVOjPgifszhsruGYw+opQDLu6HPwkVRAMrduoOgvN5O+PryHPY6zcI4Lq+UC+zXzeFIImIcnJqZPb8dZrMDvFbmG0zSVD0/tok7v7T36TgOIdfYE9QG5hLejMjuDZPucN0pOCcCsJC0LzpuWUibZ2ZaGmJ+TJSM6cVV1Z/Olv24MX1zsTVOOzqNukytVtLmU5beAAs2zNiF0HiAx0HygvMZcigvJ1zBTFzJXZVSR28zRy1dejCckiusQzpvPqK6Ne9/3k8P+yxwm3bfFDRC4scWzonOJ3QbNYKfh1EAwIQF2nlldWme2OFo3EXP/ndaZg2IGhXzVaA+EGioLOd44mP7HD+V8UPsbjQOg77d8RSVpZFJMhEkqhIhlG6C5+ZsMa8KGAW+ivfP0m7Z3xPHZbTsUgrbomm+XRDNrl5k9Wzi4Omq5fsKFy9YA0iogGCsJrjcMqRcvxCPZUIACaCHmP3oszydpLv0ra/Zz4CjcoaBv9L3R5eIwKu8S8A6zDRWEMsWln4YczlRhXnz28Dgx9wVpZXrkNrG+EmbyhNzuVihdDhlOUtGstJiBQiI/simk589okOiMDeimmos1BCFV1vutuVd2FY3fVaufXxA0b8s3JIDuiLVqVb8VlsRrvkTey0j1BY88A0XuC2CyrmJTBAsQbW2yEsT22HYu3xidP7qfl+yZUUoDeTpYjDgljVYd6Q/nsmgvrBEHl9XRSb39TpM9ZXMmd//9MosvjoAzNT9SjlVUUb3kcYsddzbocUR46I4nsPhMh7V318O+2s33MzHlAHV4e3CFtODfQKwRpW+ry4eR1cGsoX8Mop+R43Z1M3HT/NAS905Rgli1KAftA3qTAeO+ApXiHT8mlmWDzWsstBa0PKLdyuY23GE9V1IIC9x5AAAAAAA"
+          alt="Moteris jogos pozoje"
+        />
+
+        <form
+          class="rsvp-form"
+          action="https://formspree.io/f/xaqkgpyy"
+          method="POST"
+        >
+          <input type="hidden" name="event" value="Kristės Yoga & Brunch" />
+          <input type="hidden" name="_subject" value="Naujas RSVP — Kristės Yoga & Brunch" />
+
+          <div class="rsvp-fields">
+            <input class="rsvp-input" type="text" name="vardas" placeholder="Vardas" required />
+            <input class="rsvp-input" type="email" name="email" placeholder="El. paštas" required />
+          </div>
+
+          <div class="rsvp-buttons" aria-label="RSVP pasirinkimas">
+            <button class="rsvp-choice" type="submit" name="atsakymas" value="TAIP">
+              Yes
+            </button>
+            <button class="rsvp-choice" type="submit" name="atsakymas" value="NE">
+              No
+            </button>
+          </div>
+
+          <div class="rsvp-help">Įrašyk vardą, el. paštą ir pasirink Yes arba No.</div>
+        </form>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
